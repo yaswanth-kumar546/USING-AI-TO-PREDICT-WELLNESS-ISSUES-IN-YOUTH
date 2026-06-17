@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Youth Mental Wellness Predictor</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Background Shapes for Glassmorphism effect -->
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+    <div class="bg-shape shape3"></div>
+
+    <div class="container py-5 form-container position-relative z-1">
+        <div class="text-center mb-5 header-text">
+            <h1 class="display-4 fw-bold">Youth Mental Wellness</h1>
+            <p class="lead">AI-Powered Risk Assessment based on Lifestyle, Academic, Social & Emotional Factors</p>
+        </div>
+
+        <div class="card glass-card shadow-lg border-0 rounded-4">
+            <div class="card-body p-5">
+                <form id="predictionForm">
+                    <!-- Progress Bar -->
+                    <div class="progress mb-4" style="height: 5px;">
+                        <div class="progress-bar" role="progressbar" style="width: 0%;" id="formProgress"></div>
+                    </div>
+
+                    <!-- Personal Factors -->
+                    <h4 class="section-title"><i class="fas fa-user text-primary"></i> Personal Factors</h4>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label">Age</label>
+                            <input type="number" class="form-control" name="Age" min="10" max="25" required placeholder="e.g. 16">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Gender</label>
+                            <select class="form-select" name="Gender" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Sleep Hours / Day</label>
+                            <input type="number" step="0.1" class="form-control" name="Sleep_Hours" required placeholder="e.g. 7.5">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Physical Activity</label>
+                            <select class="form-select" name="Physical_Activity" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="Low">Low</option>
+                                <option value="Moderate">Moderate</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Screen Time (Hours)</label>
+                            <input type="number" step="0.1" class="form-control" name="Screen_Time" required placeholder="e.g. 5">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Social Media Usage</label>
+                            <select class="form-select" name="Social_Media_Usage" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="Low">Low</option>
+                                <option value="Moderate">Moderate</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Academic Factors -->
+                    <h4 class="section-title"><i class="fas fa-book-open text-warning"></i> Academic Factors</h4>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label">Study Hours / Day</label>
+                            <input type="number" step="0.1" class="form-control" name="Study_Hours" required placeholder="e.g. 4">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Academic Attendance (%)</label>
+                            <input type="number" class="form-control" name="Academic_Attendance" min="0" max="100" required placeholder="e.g. 85">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Exam Stress Level</label>
+                            <select class="form-select" name="Exam_Stress_Level" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="Low">Low</option>
+                                <option value="Moderate">Moderate</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Emotional Factors -->
+                    <h4 class="section-title"><i class="fas fa-heart text-danger"></i> Emotional Factors</h4>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3">
+                            <label class="form-label">Mood Swings</label>
+                            <select class="form-select" name="Mood_Swings" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Anxiety Level</label>
+                            <select class="form-select" name="Anxiety_Level" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="Low">Low</option>
+                                <option value="Moderate">Moderate</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Self-Esteem (1-10)</label>
+                            <input type="number" class="form-control" name="Self_Esteem_Score" min="1" max="10" required placeholder="e.g. 7">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Feeling Lonely</label>
+                            <select class="form-select" name="Feeling_Lonely" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Social Factors -->
+                    <h4 class="section-title"><i class="fas fa-users text-info"></i> Social Factors</h4>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3">
+                            <label class="form-label">Family Support</label>
+                            <select class="form-select" name="Family_Support" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="Low">Low</option>
+                                <option value="Moderate">Moderate</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Close Friends</label>
+                            <input type="number" class="form-control" name="Num_Close_Friends" min="0" required placeholder="e.g. 3">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Bullying Experience</label>
+                            <select class="form-select" name="Bullying_Experience" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Relationship Issues</label>
+                            <select class="form-select" name="Relationship_Issues" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Lifestyle Factors -->
+                    <h4 class="section-title"><i class="fas fa-apple-alt text-success"></i> Lifestyle Factors</h4>
+                    <div class="row g-3 mb-5">
+                        <div class="col-md-4">
+                            <label class="form-label">Diet Quality</label>
+                            <select class="form-select" name="Diet_Quality" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="Poor">Poor</option>
+                                <option value="Average">Average</option>
+                                <option value="Good">Good</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Smoking/Alcohol</label>
+                            <select class="form-select" name="Smoking_Alcohol_Habits" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Exercise (days/week)</label>
+                            <input type="number" class="form-control" name="Exercise_Frequency" min="0" max="7" required placeholder="e.g. 2">
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg custom-btn" id="submitBtn">
+                            <span class="spinner-border spinner-border-sm d-none" id="btnSpinner" role="status" aria-hidden="true"></span>
+                            <span id="btnText">Analyze Wellness Risk <i class="fas fa-arrow-right ms-2"></i></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Result Modal -->
+        <div class="modal fade" id="resultModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content glass-card border-0">
+                    <div class="modal-body text-center p-5">
+                        <div id="resultIcon" class="display-1 mb-3"></div>
+                        <h2 class="fw-bold mb-3">Prediction Result</h2>
+                        <h3 id="resultText" class="fw-bold mb-4"></h3>
+                        <p id="resultMessage" class="text-muted"></p>
+                        <button type="button" class="btn btn-secondary px-4 py-2 mt-3" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.css"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
